@@ -1,29 +1,35 @@
 variable "project_id" {
-  type        = string
-  description = "The ID of the project to create resources in"
+  description = "The project ID to host the cluster in"
 }
-
+variable "cluster_name" {
+  description = "The name for the GKE cluster"
+  default     = "k8s-cluster"
+}
+variable "env_name" {
+  description = "The environment for the GKE cluster"
+  default     = "prod"
+}
+variable "zones" {
+  description = "The region to host the cluster in"
+  default     = ["us-central1-a", "us-central1-b"]
+}
+variable "network" {
+  description = "The VPC network created to host the cluster in"
+  default     = "gke-network"
+}
+variable "subnetwork" {
+  description = "The subnetwork created to host the cluster in"
+  default     = "gke-subnet"
+}
+variable "ip_range_pods_name" {
+  description = "The secondary ip range to use for pods"
+  default     = "ip-range-pods"
+}
+variable "ip_range_services_name" {
+  description = "The secondary ip range to use for services"
+  default     = "ip-range-services"
+}
 variable "region" {
-  type        = string
-  description = "The region to use"
-}
-
-variable "main_zone" {
-  type        = string
-  description = "The zone to use as primary"
-}
-
-variable "cluster_node_zones" {
-  
-  description = "The zones where Kubernetes cluster worker nodes should be located"
-}
-
-variable "credentials_file_path" {
-  type        = string
-  description = "The credentials JSON file used to authenticate with GCP"
-}
-
-variable "service_account" {
-  type        = string
-  description = "The GCP service account"
+  description = "The region to host the cluster in"
+  default     = "us-central1"
 }
